@@ -1,0 +1,352 @@
+﻿@model EmployeeManagement.Models.Employee
+
+@{
+    ViewData["Title"] = "Create Employee";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-4">
+
+    <div class="card">
+
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Employee Form</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <input type="hidden" name="Id" value="@Model?.Id" />
+
+                <div class="row">
+
+                    <!-- LEFT SIDE -->
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+                            <label>Name</label>
+                            <input type="text" name="Name" value="@Model?.Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-3">
+
+                            <div class="col-md-6">
+                                <label>Contact No</label>
+                                <input type="text" name="ContactNo" value="@Model?.ContactNo" class="form-control" onkeypress="return isNumber(event)" />
+                                <span asp-validation-for="ContactNo" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Email</label>
+                                <input type="text" name="Email" value="@Model?.Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="row mb-3">
+
+                            <div class="col-md-6">
+                                <label>City</label>
+                                <input type="text" name="City" value="@Model?.City" class="form-control" />
+                                <span asp-validation-for="City" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>State</label>
+                                <input type="text" name="State" value="@Model?.State" class="form-control" />
+                                <span asp-validation-for="State" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="row mb-3">
+
+                            <div class="col-md-6">
+                                <label>Pincode</label>
+                                <input type="text" name="Pincode" value="@Model?.Pincode" class="form-control" onkeypress="return isNumber(event)" />
+                                <span asp-validation-for="Pincode" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Designation</label>
+
+                                <select name="Designation" class="form-control">
+
+                                    <option value="">Select</option>
+
+                                    <option value="Manager" selected="@(Model?.Designation == "Manager")">
+                                        Manager
+                                    </option>
+
+                                    <option value="Developer" selected="@(Model?.Designation == "Developer")">
+                                        Developer
+                                    </option>
+
+                                    <option value="HR" selected="@(Model?.Designation == "HR")">
+                                        HR
+                                    </option>
+
+                                </select>
+                                <span asp-validation-for="Designation" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+
+                            <button type="submit" class="btn btn-success">
+                                Save Employee
+                            </button>
+
+                            <button type="reset" class="btn btn-secondary">
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT SIDE FAMILY MEMBERS -->
+
+                    <div class="col-md-6">
+
+                        <h5>Family Members</h5>
+
+                        <div class="row mb-3">
+
+                            <div class="col-md-4">
+                                <input type="text" id="fname" class="form-control" placeholder="Name">
+                            </div>
+
+                            <div class="col-md-3">
+                                <select id="relation" class="form-control">
+                                    <option value="">Relation</option>
+                                    <option>Father</option>
+                                    <option>Mother</option>
+                                    <option>Brother</option>
+                                    <option>Sister</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2">
+                                <input type="number" id="age" class="form-control" placeholder="Age">
+                            </div>
+
+                            <div class="col-md-3">
+                                <button type="button" id="addMember" class="btn btn-primary w-100">
+                                    Add
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                        <table class="table table-bordered" id="familyTable">
+
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Relation</th>
+                                    <th>Age</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @if (Model != null && Model.FamilyMembers != null)
+                                {
+                                    for (int i = 0; i < Model.FamilyMembers.Count; i++)
+                                    {
+                                        <tr>
+
+                                            <td>
+                                                <input name="FamilyMembers[@i].Name"
+                                                       value="@Model.FamilyMembers[i].Name"
+                                                       class="form-control" />
+                                            </td>
+
+                                            <td>
+                                                <input name="FamilyMembers[@i].Relation"
+                                                       value="@Model.FamilyMembers[i].Relation"
+                                                       class="form-control" />
+                                            </td>
+
+                                            <td>
+                                                <input name="FamilyMembers[@i].Age"
+                                                       value="@Model.FamilyMembers[i].Age"
+                                                       class="form-control" />
+                                            </td>
+
+                                            <td>
+                                                <button type="button" class="deleteRow btn btn-danger btn-sm">
+                                                    Delete
+                                                </button>
+                                            </td>
+
+                                        </tr>
+                                    }
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    let index = @(Model?.FamilyMembers?.Count ?? 0);
+
+    $(document).on("click", "#addMember", function () {
+
+    let name = $("#fname").val();
+    let relation = $("#relation").val();
+    let age = $("#age").val();
+
+    if(name=="" || relation=="" || age=="")
+    {
+    alert("Please fill all fields");
+    return;
+    }
+
+    let row = `
+    <tr>
+    <td>
+    <input name="FamilyMembers[${index}].Name"
+    value="${name}"
+    class="form-control"/>
+    </td>
+
+    <td>
+    <input name="FamilyMembers[${index}].Relation"
+    value="${relation}"
+    class="form-control"/>
+    </td>
+
+    <td>
+    <input name="FamilyMembers[${index}].Age"
+    value="${age}"
+    class="form-control"/>
+    </td>
+
+    <td>
+    <button type="button"
+    class="deleteRow btn btn-danger btn-sm">
+    Delete
+    </button>
+    </td>
+    </tr>`;
+
+    $("#familyTable tbody").append(row);
+
+    index++;
+
+    $("#fname").val("");
+    $("#relation").val("");
+    $("#age").val("");
+
+    });
+
+    $(document).on("click", ".deleteRow", function () {
+    $(this).closest("tr").remove();
+    reIndexRows();
+    });
+
+    function reIndexRows() {
+
+    $("#familyTable tbody tr").each(function(i){
+
+    $(this).find("input").each(function(){
+
+    let name = $(this).attr("name");
+
+    if(name){
+    let newName = name.replace(/FamilyMembers\[\d+\]/, "FamilyMembers[" + i + "]");
+    $(this).attr("name", newName);
+    }
+
+    });
+
+    });
+
+    index = $("#familyTable tbody tr").length;
+
+    }
+
+    $("#resetForm").click(function () {
+
+    $("form")[0].reset();
+
+    $("#familyTable tbody").empty();
+
+    });
+
+    $("form").submit(function () {
+
+    $("input").each(function () {
+    $(this).val($.trim($(this).val()));
+    });
+
+    });
+
+    function isNumber(evt)
+    {
+    var charCode = (evt.which) ? evt.which : evt.keyCode;
+
+    if (charCode > 31 && (charCode < 48 || charCode > 57))
+    {
+    return false;
+    }
+
+    return true;
+    }
+
+</script>
+
+<style>
+
+    #familyTable {
+    width: 100%;
+    border-collapse: collapse;
+    }
+
+    #familyTable thead {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    }
+
+    #familyTable tbody {
+    display: block;
+    max-height: 180px; 
+    overflow-y: auto;
+    }
+
+    #familyTable tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    }
+
+</style>

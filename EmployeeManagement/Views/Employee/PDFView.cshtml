@@ -1,0 +1,29 @@
+﻿@model IEnumerable<EmployeeManagement.Models.Employee>
+
+<h2>Employee List</h2>
+
+<table border="1" width="100%" cellspacing="0" cellpadding="5">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Designation</th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Name</td>
+                <td>@emp.Email</td>
+                <td>@emp.City</td>
+                <td>@emp.Designation</td>
+            </tr>
+        }
+    </tbody>
+
+</table>
